@@ -20,13 +20,16 @@ nav{
     display: flex;
     justify-content: center;
     align-items: center;
-    
-    
 }
 nav ul{
     display: flex;
     gap: 1rem;
 }
+.nav_link{
+    font-size: 1.4rem;
+    color: black;
+}
+
 
 
 
@@ -52,6 +55,9 @@ footer{
     color: var(--text-color);
     padding:var(--padding);
     width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 button:hover{
     background-color: rgb(232, 77, 103);
@@ -67,9 +73,10 @@ button:hover{
     float: left;
     justify-content: center;
     align-items: center;
+    border-radius: 10px;
 }
 .row{
-    height: 70vh;
+    min-height: 70vh;
    
     display: flex;
     gap: 1rem;
@@ -84,7 +91,7 @@ box-shadow: .1rem .2rem .6rem rgb(238, 230, 216);
 
 
 .tutorials{
-    height: 80vh;
+    min-height: 80vh;
    
     display: flex;
     gap: 1rem;
@@ -100,6 +107,7 @@ box-shadow: .1rem .2rem .6rem rgb(238, 230, 216);
     display: flex;
     justify-content: center;
     align-items: center;
+    border-radius: 10px;
 }
 
 
@@ -110,22 +118,76 @@ box-shadow: .1rem .2rem .6rem rgb(221, 68, 203);
 
 .team-section{
 
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: space-around;
     align-items: center;
+   
 
 }
 
 
 .team-members{
     display: grid;
-    grid-template-columns: auto auto auto auto;
+    grid-template-columns:repeat(4,minmax(0,1fr));
     gap: 1rem;
+     
 }
 
 .team-member{
     background-color: #ff8c00;
     padding: 1rem;
+    border-radius: 10px;
+
+}
+
+.team-member:hover{
+    box-shadow: .1rem .2rem .6rem rgb(221, 68, 203);
+}
+
+
+
+
+
+@media screen and (max-width:992px){
+   
+   
+} 
+
+@media screen and (max-width:768px){
+   .team-members{
+    display: grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap: 1rem;
+}
+} 
+
+
+@media screen and (max-width:600px){
+    header{
+        display: none;
+    }
+    .Skills{
+        
+        padding: 2rem 0;
+    }
+     .row{
+        flex-direction: column;
+    }
+    .row .card{
+        width: 80%;
+    }
+    .tutorials{
+        flex-direction: column;
+    }
+    .tutorial{
+        padding: 1rem;
+        width: 80%;
+    }
+    .team-members{
+    display: grid;
+    grid-template-columns:repeat(1,minmax(0,1fr));
+    gap: 1rem;
+}
 }
